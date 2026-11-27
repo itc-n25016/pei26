@@ -20,12 +20,12 @@ def hitsuyou_nensu(ganpon, nenri, uketori): # 必要年数
     print(f'年利{nenri:.0%}で利子を{uketori}万円受け取るには')
     kaku_f = 0 # 複利計算の一時変数
     year_f = 0 # 
-    while kaku_f < uketori:
+    while kaku_f < uketori * 10000:
         kaku_f = fukuri(ganpon, nenri, year_f + 1) - ganpon * 10000
         year_f += 1
     kaku_t = 0
     year_t = 0
-    while kaku_t < uketori:
+    while kaku_t < uketori * 10000:
         kaku_t = tanri(ganpon, nenri, year_t + 1) - ganpon * 10000
         year_t += 1
     print(f'複利で{year_f}年, 単利で{year_t}年かかります')
